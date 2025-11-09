@@ -96,11 +96,170 @@ from bills import *
 from util_package.bill_manager import BillManager
 
 # Si quieres probar tu código, descomenta las siguientes líneas y ejecuta el script
-#bill_manager = BillManager()
-#bills = bill_manager.create_bills_example()
-#statistics = Statistics(bills)
-#statistics.show()
-#print(statistics.find_top_sell_product())
-#print(statistics.find_buyer_lowest_total_purchases())
-#print(statistics.find_top_two_sellers())
-#print(statistics.order_products_by_tax(OrderType.DES))
+'''
+bill_manager = BillManager()
+bills = bill_manager.create_bills_example()
+statistics = Statistics(bills)
+statistics.show()
+print(statistics.find_top_sell_product())
+print(statistics.find_buyer_lowest_total_purchases())
+print(statistics.find_top_two_sellers())
+print(statistics.order_products_by_tax(OrderType.DES))
+'''
+
+################################################
+'''
+bill_manager = BillManager()
+bills = bill_manager.create_bills_EX101()
+statistics = Statistics(bills)
+top_product = statistics.find_top_sell_product()
+print(top_product[0].product_id == "P701")
+print(top_product[1] == 1)
+
+bills = bill_manager.create_bills_EX102()
+statistics = Statistics(bills)
+top_product = statistics.find_top_sell_product()
+print(top_product[0].product_id == "P702")
+print(top_product[1] == 1)
+
+bill_manager = BillManager()
+bills = bill_manager.create_bills_EX103()
+statistics =  Statistics(bills)
+top_product = statistics.find_top_sell_product()
+print(top_product[0].product_id == "P701")
+print(top_product[1] == 1)
+
+bill_manager = BillManager()
+bills = bill_manager.create_bills_EX104()
+statistics =  Statistics(bills)
+top_product = statistics.find_top_sell_product()
+print(top_product[0].product_id == "P704")
+print(top_product[1] == 6)
+
+'''
+bill_manager = BillManager()
+bills = bill_manager.create_bills_EX104()
+statistics =  Statistics(bills)
+list_sellers = statistics.find_top_two_sellers()
+print(list_sellers[0].dni == "S502")
+print(list_sellers[1].dni == "S504")
+print(len(list_sellers) == 2)
+
+
+'''
+#tuple_buyer = create_stats_bills_EX101().find_buyer_lowest_total_purchases()
+bill_manager = BillManager()
+bills = bill_manager.create_bills_EX101()
+statistics = Statistics(bills)
+tuple_buyer = statistics.find_buyer_lowest_total_purchases()
+print(tuple_buyer[0].dni == "B101")
+print(tuple_buyer[1] == 162.5)
+'''
+
+'''
+#test_find_buyer_lowest_total_purchases_EX102():
+bill_manager = BillManager()
+bills = bill_manager.create_bills_EX102()
+statistics = Statistics(bills)
+tuple_buyer = statistics.find_buyer_lowest_total_purchases()
+print(tuple_buyer[0].dni == "B101")
+print(tuple_buyer[1] == 498.28)
+'''
+
+'''
+bill_manager = BillManager()
+bills = bill_manager.create_bills_EX103()
+statistics = Statistics(bills)
+tuple_buyer = statistics.find_buyer_lowest_total_purchases()
+print(tuple_buyer[0].dni == "B102")
+print(tuple_buyer[1] == 78.28)
+'''
+
+'''
+#def test_find_buyer_lowest_total_purchases_EX104():
+bill_manager = BillManager()
+bills = bill_manager.create_bills_EX104()
+statistics = Statistics(bills)
+tuple_buyer = statistics.find_buyer_lowest_total_purchases()
+print(tuple_buyer[0].dni == "B101")
+print(tuple_buyer[1] == 53.5)
+'''
+
+'''
+#def test_order_products_by_tax_EX101():
+bill_manager = BillManager()
+bills = bill_manager.create_bills_EX101()
+statistics = Statistics(bills)
+list_products = statistics.order_products_by_tax(order_type=OrderType.ASC)
+print(list_products[0][0].product_id == "P701")
+print(len(list_products) == 1)
+'''
+
+'''
+#def test_order_products_by_tax_EX102():
+bill_manager = BillManager()
+bills = bill_manager.create_bills_EX102()
+statistics = Statistics(bills)
+list_products = statistics.order_products_by_tax(order_type=OrderType.ASC)
+print(list_products[0][0].product_id == "P702")
+print(len(list_products) == 2)
+'''
+
+'''
+#def test_order_products_by_tax_EX103():
+bill_manager = BillManager()
+bills = bill_manager.create_bills_EX103()
+statistics = Statistics(bills)
+list_products = statistics.order_products_by_tax(order_type=OrderType.ASC)
+print(list_products[0][0].product_id == "P702")
+print(len(list_products) == 2)
+'''
+
+'''
+#def test_order_products_by_tax_EX104():
+bill_manager = BillManager()
+bills = bill_manager.create_bills_EX104()
+statistics = Statistics(bills)
+list_products = statistics.order_products_by_tax(order_type=OrderType.DES)
+print(list_products[0][0].product_id == "P702")
+print(list_products[1][0].product_id == "P703")
+print(list_products[2][0].product_id == "P704")
+print(len(list_products) == 6)
+'''
+################################################
+'''
+#from bills import entity
+
+#person
+#person = Person()
+
+#buyer
+buyer = Buyer(dni="B101", email="b101@uoc", mobile="720 988 494", full_name="Bob Zion Owen", age=42, address="Madrid")
+buyer.print()
+#seller
+seller = Seller(dni="S501", email="s501@uoc", mobile="630 865 173 ", bussines_name="Magical Moments", bussines_address="Madrid")
+seller.print()
+tax = Tax(tax_id="T901", tax_type=TaxType.IVA, percentage=0.5)
+tax2 = Tax(tax_id="T902", tax_type=TaxType.ISD, percentage=0.5)
+product = Product("P701", "Gadget Genie", None, "ABC-abc-1234-1", 5, 10, taxes=[tax,tax2])
+print(product.calculate_tax(tax))
+print(product.calculate_total_taxes())
+print(product.calculate_total())
+product.print()
+bill_manager = BillManager()
+bills = bill_manager.create_bills_example()
+print(bills[0].calculate_total())
+statistics = Statistics(bills)
+statistics.show()
+print(statistics.find_top_sell_product())
+print(statistics.find_top_two_sellers())
+print(statistics.find_buyer_lowest_total_purchases())
+class OrderType:
+    # Do not change this enum
+    ASC = 0
+    DES = 1
+ot = OrderType()
+print(statistics.order_products_by_tax(ot.ASC))
+print(statistics.order_products_by_tax(ot.DES))
+print(statistics.find_buyer_lowest_total_purchases())
+'''
